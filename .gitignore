@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Confidential data, caches, and generated outputs
+data/raw/*.csv
+cache/*.db
+cache/*.sqlite*
+cache/*.json
+outputs/*.csv
+outputs/evaluation/*
+outputs/diagnostics/*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep the private assignment data, crawl cache and regenerated runs out of Git.
+data/
+cache/
+outputs_reproduced*/
+outputs_smoke*/
+.env
+*.zip
+
+# The final ZIP includes these private deliverables; do not commit them by default.
+outputs_final/
+evaluation/
+/outputs_v5_fresh_base/
+/outputs_v5_fresh/
+/outputs_v5/

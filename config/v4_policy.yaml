@@ -1,0 +1,42 @@
+# V4 addresses excessive review decisions. New evidence rules only cap existing
+# review-band scores. No review IDs, full URL overrides, or annotation lookups.
+# Multiple conditions in a rule must all match. Each phrase group requires at
+# least one exact word-boundary phrase. Hosts are exact (www is normalized).
+rules:
+  weather_forecast:
+    - hosts: [weather.com]
+      segments: [today, tenday, fiveday, hourly, hourbyhour, weekend, monthly, radar, 10-day, 5-day]
+    - hosts: [meteored.cl, meteored.mx, meteored.com, meteored.com.ar, meteored.com.pe, tiempo.com]
+      phrases: [[tiempo en, tiempo, pronostico, previsao, weather forecast, meteorologia]]
+  sports_coverage:
+    - hosts: [golfweek.usatoday.com]
+    - sections: [[sports, golf], [sport, golf]]
+      phrases: [[tournament, championship, tour, leaderboard, golfer, tee times, pga, lpga]]
+  browser_games:
+    - hosts: [bloxd.io]
+      segments: [play, game, games]
+    - phrases: [[play online game, browser game, multiplayer game, game walkthrough, gaming walkthrough, game cheats]]
+  recipe_publisher:
+    - hosts: [muydelish.com]
+      require_slug: true
+  cooking:
+    - phrases: [[recipe, recipes, ingredients, how to cook, how to bake, frijoles, pozole, enchiladas, quesadillas, tamales, chimichangas]]
+  history_education:
+    - hosts: [historyfacts.com]
+      segments: [us-history, world-history, arts-culture, science-industry, article]
+  science_news:
+    - sections: [[news, science], [news, science-and-technology]]
+      phrases: [[element, elements, asteroid, asteroids, spacecraft, planet, planets, space telescope, physics, fossil, fossils, dinosaur, dinosaurs, quantum, particle, particles, laboratory]]
+    - phrases: [[de extinction, cloned animals, animal cloning, wildlife conservation, endangered species, dinosaur fossil, extinct species]]
+  consumer_scams:
+    - phrases: [[scam, scams, phishing, fraud], [party invite, party invitation, text message, email, invitation, gift card, social media, phishing, robocall]]
+  celebrity_entertainment:
+    - hosts: [justjared.com]
+      dated_article: true
+    - phrases: [[celebrity gossip, celebrity dating, red carpet arrivals, celebrity breakup, celebrity breakup rumors]]
+  parenting_lifestyle:
+    - phrases: [[toxic parents, toxic parenting, parenting styles, toddler tantrums, baby names, parenting advice, parenting tips]]
+
+# Scope protection uses the entire path and any actual title. Broad topic cues
+# such as weather, sports or history cannot overrule housing-related subjects.
+extra_housing_phrases: [housing, homebuyer, homebuyers, homeowner, homeowners, homeownership, property, properties, realty, construction, remodeling, renovation, renovation costs, architecture, architect, home energy, energy efficiency, solar panels, building materials, building codes, flood insurance, flood risk, storm damage, home repair, disaster preparedness, home security, home safety, real estate scam, mortgage scam, rental scam, golf community, golf course community, golf course homes, golf course property, historic district, historic preservation, historic home, interior decorating, living room, bedroom, bathroom, kitchen remodel, kitchen renovation, home improvement]

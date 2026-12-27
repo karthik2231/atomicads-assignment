@@ -1,0 +1,31 @@
+# Campaign-wide URL evidence. No sample IDs, labeled URL overrides or adjusted thresholds.
+rules:
+  obituaries:
+    sections: [obituaries, obits, death-notices]
+  weather:
+    sections: [hourbyhour, hourly-weather, 10-day-weather, weather-radar]
+  sports:
+    phrases: [skateboarding, formula 1, f1, motorsport, motorsports, snowmobiling, snowmobile, snowmobilers, motocross]
+  music:
+    sections: [lyrics, song-lyrics, villancicos, letras]
+    phrases: [song lyrics, music lyrics, christmas carols]
+  recipes:
+    phrases: [fudge, candied pecans, candied walnuts, candied almonds, candied nuts, truffles, brownies, cheesecake]
+  academic_tools:
+    phrases: [cite a journal, cite a website, cite a book, citation generator, bibliography generator]
+  technology:
+    any_of:
+      - [cryptography, encryption, cryptographic]
+      - [lattice, cybersecurity, research, algorithm, quantum, ai]
+  political_news:
+    any_of:
+      - [political, politics, president, presidential, trump, trumps, biden, bidens, congress, senate, election]
+      - [news, politics, election, campaign, speech, rally, cabinet]
+  history_trivia:
+    any_of:
+      - [facts, trivia, quiz, myths]
+      - [empire, ancient, medieval, history, historical]
+# Strong housing cues shield mixed-topic pages (e.g. housing policy, storm-proofing).
+housing_phrases: [home prices, house prices, housing market, housing policy, housing affordability, housing development, housing supply, affordable housing, residential real estate, real estate, home buying, home sale, home sales, homes for sale, house for sale, home for sale, mortgage, mortgages, home loan, new construction, home construction, home renovation, home remodeling, home improvement, interior design, kitchen remodel, kitchen design, floor plan, floor plans, home decor, home design, roof repair, roof replacement, home insurance, home protection, hurricane ready, storm shutters, storm proof, home safety, property tax, property taxes, neighborhoods, relocation, school district, backyard, landscaping]
+property_types: [house, houses, home, homes, bungalow, cottage, townhome, townhouse, mansion, condominium, condo, residence, farmhouse, cabin]
+rental_phrases: [for rent, rental, rentals, lease, leasing, apartment rental, vacation rental, airbnb]

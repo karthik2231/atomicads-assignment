@@ -1,0 +1,114 @@
+project:
+  name: "atomicads-contextual-feedback-loop"
+  seed: 42
+  version: "1.0.0"
+
+paths:
+  data_dir: "data/raw"
+  target_list: "target_list.csv"
+  match_log: "match_log.csv"
+  miss_log: "miss_log.csv"
+  output_dir: "outputs"
+  evaluation_dir: "outputs/evaluation"
+  diagnostics_dir: "outputs/diagnostics"
+  cache_db: "cache/crawl_cache.sqlite"
+  campaign_config: "config/campaign.yaml"
+
+embedding:
+  model_name: "BAAI/bge-small-en-v1.5"
+  query_instruction: "Represent this sentence for searching relevant passages: "
+  device: "auto" # auto | cuda | cpu
+  batch_size: 128
+  max_length: 128
+  normalize: true
+  top_k_topics: 2
+  allow_download: true # Set true when running with network access / HuggingFace download
+  fallback_method: "tfidf_svd" # Used cleanly when local BGE weights are unavailable offline
+
+scoring:
+  weights:
+    semantic: 0.60
+    lexical: 0.28
+    geography: 0.12
+  field_weights:
+    domain: 0.20
+    section: 0.30
+    slug: 0.50
+  content_weights:
+    title: 0.35
+    headings: 0.20
+    body: 0.45
+  bands:
+    relevant_min: 70
+    review_min: 40
+  exclusions:
+    hard_exclude_cap_url: 22
+    hard_exclude_cap_content: 20
+    non_us_penalty: 28
+    rental_on_res_domain_cap: 18
+  neutral_score: 48
+
+confidence:
+  min_informative_tokens: 3
+  borderline_low: 38
+  borderline_high: 72
+  high_threshold: 0.70
+  medium_threshold: 0.45
+
+crawler:
+  enabled: false # Default offline URL-only; enable with --crawl
+  budget: 250
+  match_budget_share: 0.40 # Reserve up to 40% of crawl budget for uncertain high-impact matched URLs
+  max_concurrency: 10
+  per_domain_delay_seconds: 1.0
+  timeout_seconds: 8.0
+  max_response_bytes: 2000000
+  max_redirects: 4
+  max_retries: 1
+  user_agent: "AtomicAdsContextualBot/1.0 (+research-assignment; respectful-crawler)"
+  robots_unknown_policy: "disallow" # Conservative: do not fetch when robots.txt permissions cannot be safely established
+  selection:
+    borderline_min: 35
+    borderline_max: 72
+    max_confidence_for_crawl: 0.68
+    min_tokens_for_no_crawl: 2
+    traffic_weight: 0.35
+    uncertainty_weight: 0.65
+
+recommendations:
+  page:
+    add_min_score: 70
+    add_min_confidence: 0.55
+    remove_max_score: 35
+    remove_min_urls: 1
+  section:
+    min_urls: 5
+    min_weighted_score: 78
+    min_relevant_traffic_ratio: 0.85
+    min_relevant_url_ratio: 0.75
+    remove_min_urls: 5
+    remove_max_weighted_score: 38
+    remove_min_irrelevant_traffic_ratio: 0.70
+  site:
+    min_urls: 20
+    min_weighted_score: 82
+    min_relevant_traffic_ratio: 0.90
+    min_relevant_url_ratio: 0.85
+    remove_min_urls: 10
+    remove_max_weighted_score: 38
+    remove_min_irrelevant_traffic_ratio: 0.70
+  priority:
+    irrelevant_penalty: 2.0
+    uncertain_penalty: 1.0
+  mixed_domain_preserve_min_score: 70
+  mixed_domain_preserve_min_traffic: 10
+  max_recommendations_per_action: 250
+
+evaluation:
+  annotation_sample_size: 120
+  sensitivity:
+    relevant_thresholds: [65, 70, 75, 80]
+    irrelevant_penalties: [1.0, 2.0, 3.0]
+    min_section_urls: [3, 5, 8]
+    min_site_urls: [10, 20, 30]
+    semantic_weights: [0.50, 0.60, 0.70]

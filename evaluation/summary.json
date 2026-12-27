@@ -1,0 +1,316 @@
+{
+  "passed": true,
+  "input_urls": 20000,
+  "targets": 1000,
+  "recommendations": 16,
+  "additions": 10,
+  "removals": 6,
+  "changed_score_band_or_geo": 392,
+  "band_changes": 331,
+  "distributions": {
+    "match": {
+      "before": {
+        "review": 1053,
+        "irrelevant": 247,
+        "relevant": 8700
+      },
+      "after": {
+        "review": 949,
+        "irrelevant": 326,
+        "relevant": 8725
+      }
+    },
+    "miss": {
+      "before": {
+        "irrelevant": 6990,
+        "review": 2990,
+        "relevant": 20
+      },
+      "after": {
+        "irrelevant": 7212,
+        "review": 2769,
+        "relevant": 19
+      }
+    }
+  },
+  "evaluation": {
+    "original": {
+      "before": {
+        "n": 137,
+        "correct": 65,
+        "agreement": 0.4744525547445255,
+        "matrix": {
+          "relevant": {
+            "relevant": 27,
+            "review": 9,
+            "irrelevant": 14
+          },
+          "review": {
+            "relevant": 10,
+            "review": 3,
+            "irrelevant": 1
+          },
+          "irrelevant": {
+            "relevant": 3,
+            "review": 35,
+            "irrelevant": 35
+          }
+        },
+        "relevant": {
+          "precision": 0.675,
+          "recall": 0.54,
+          "f1": 0.6000000000000001
+        },
+        "review": {
+          "precision": 0.06382978723404255,
+          "recall": 0.21428571428571427,
+          "f1": 0.0983606557377049
+        },
+        "irrelevant": {
+          "precision": 0.7,
+          "recall": 0.4794520547945205,
+          "f1": 0.5691056910569106
+        }
+      },
+      "after": {
+        "n": 137,
+        "correct": 98,
+        "agreement": 0.7153284671532847,
+        "matrix": {
+          "relevant": {
+            "relevant": 30,
+            "review": 6,
+            "irrelevant": 14
+          },
+          "review": {
+            "relevant": 8,
+            "review": 5,
+            "irrelevant": 1
+          },
+          "irrelevant": {
+            "relevant": 5,
+            "review": 5,
+            "irrelevant": 63
+          }
+        },
+        "relevant": {
+          "precision": 0.6976744186046512,
+          "recall": 0.6,
+          "f1": 0.6451612903225806
+        },
+        "review": {
+          "precision": 0.3125,
+          "recall": 0.35714285714285715,
+          "f1": 0.3333333333333333
+        },
+        "irrelevant": {
+          "precision": 0.8076923076923077,
+          "recall": 0.863013698630137,
+          "f1": 0.8344370860927152
+        }
+      },
+      "regressions": 0,
+      "resolved": 33
+    },
+    "audited": {
+      "before": {
+        "n": 137,
+        "correct": 77,
+        "agreement": 0.5620437956204379,
+        "matrix": {
+          "relevant": {
+            "relevant": 27,
+            "review": 11,
+            "irrelevant": 2
+          },
+          "review": {
+            "relevant": 10,
+            "review": 3,
+            "irrelevant": 1
+          },
+          "irrelevant": {
+            "relevant": 3,
+            "review": 33,
+            "irrelevant": 47
+          }
+        },
+        "relevant": {
+          "precision": 0.675,
+          "recall": 0.675,
+          "f1": 0.675
+        },
+        "review": {
+          "precision": 0.06382978723404255,
+          "recall": 0.21428571428571427,
+          "f1": 0.0983606557377049
+        },
+        "irrelevant": {
+          "precision": 0.94,
+          "recall": 0.5662650602409639,
+          "f1": 0.7067669172932332
+        }
+      },
+      "after": {
+        "n": 137,
+        "correct": 112,
+        "agreement": 0.8175182481751825,
+        "matrix": {
+          "relevant": {
+            "relevant": 32,
+            "review": 6,
+            "irrelevant": 2
+          },
+          "review": {
+            "relevant": 8,
+            "review": 5,
+            "irrelevant": 1
+          },
+          "irrelevant": {
+            "relevant": 3,
+            "review": 5,
+            "irrelevant": 75
+          }
+        },
+        "relevant": {
+          "precision": 0.7441860465116279,
+          "recall": 0.8,
+          "f1": 0.7710843373493975
+        },
+        "review": {
+          "precision": 0.3125,
+          "recall": 0.35714285714285715,
+          "f1": 0.3333333333333333
+        },
+        "irrelevant": {
+          "precision": 0.9615384615384616,
+          "recall": 0.9036144578313253,
+          "f1": 0.9316770186335404
+        }
+      },
+      "regressions": 0,
+      "resolved": 35
+    },
+    "historical": {
+      "before": {
+        "n": 97,
+        "correct": 93,
+        "agreement": 0.9587628865979382,
+        "matrix": {
+          "relevant": {
+            "relevant": 40,
+            "review": 0,
+            "irrelevant": 0
+          },
+          "review": {
+            "relevant": 2,
+            "review": 6,
+            "irrelevant": 0
+          },
+          "irrelevant": {
+            "relevant": 0,
+            "review": 2,
+            "irrelevant": 47
+          }
+        },
+        "relevant": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561
+        },
+        "review": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "irrelevant": {
+          "precision": 1.0,
+          "recall": 0.9591836734693877,
+          "f1": 0.9791666666666666
+        }
+      },
+      "after": {
+        "n": 97,
+        "correct": 92,
+        "agreement": 0.9484536082474226,
+        "matrix": {
+          "relevant": {
+            "relevant": 40,
+            "review": 0,
+            "irrelevant": 0
+          },
+          "review": {
+            "relevant": 2,
+            "review": 5,
+            "irrelevant": 1
+          },
+          "irrelevant": {
+            "relevant": 0,
+            "review": 2,
+            "irrelevant": 47
+          }
+        },
+        "relevant": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561
+        },
+        "review": {
+          "precision": 0.7142857142857143,
+          "recall": 0.625,
+          "f1": 0.6666666666666666
+        },
+        "irrelevant": {
+          "precision": 0.9791666666666666,
+          "recall": 0.9591836734693877,
+          "f1": 0.9690721649484536
+        }
+      },
+      "regressions": 1,
+      "resolved": 0
+    }
+  },
+  "simulation": {
+    "disclaimer": "Score-based counterfactual estimates on the supplied top-page sample only. NOT ground-truth accuracy, recall, or production business outcomes.",
+    "old_target_count": 1000,
+    "new_target_count": 1004,
+    "removals_count": 6,
+    "additions_count": 10,
+    "redundant_additions": 0,
+    "ineffective_removals": 0,
+    "old_captured_urls": 10000,
+    "new_captured_urls": 9929,
+    "old_captured_traffic": 193125,
+    "new_captured_traffic": 191899,
+    "relevant_traffic_retained": 165900,
+    "relevant_traffic_lost": 0,
+    "irrelevant_traffic_removed": 1332,
+    "uncertain_traffic_removed": 0,
+    "relevant_traffic_recovered": 106,
+    "irrelevant_traffic_introduced": 0,
+    "uncertain_traffic_introduced": 0,
+    "remaining_uncertain_captured_traffic": 21017,
+    "estimated_precision_decided_old": 0.9639,
+    "estimated_precision_decided_new": 0.9715,
+    "estimated_precision_strict_old": 0.859,
+    "estimated_precision_strict_new": 0.8651,
+    "estimated_recall_old": 0.9988,
+    "estimated_recall_new": 0.9994,
+    "net_relevant_traffic_change": 106,
+    "net_irrelevant_traffic_change": -1332,
+    "old_relevant_traffic": 165900,
+    "new_relevant_traffic": 166006,
+    "old_irrelevant_traffic": 6208,
+    "new_irrelevant_traffic": 4876
+  },
+  "evidence_sources": {
+    "url": 13283,
+    "crawl_failed": 2924,
+    "crawl": 3793
+  },
+  "scope": "Aggregate results from the independently verified complete private package; same final public deliverable bytes.",
+  "published_output_sha256": {
+    "scored_misses.csv": "ffbb9fbe144b53f8b19c9c3799c854c58cf7bb2299de9e6cea8fb4951fdb17ba",
+    "scored_matches.csv": "2088447e39e758542b85d51539f9467f37cc141cede27aeca2aa48ee3bedfe76",
+    "recommendations.csv": "a81a1ea1f9a9c3eb41900dfafa15b1d974cf6ea49116eb6d592943a330b0ef8a"
+  }
+}
